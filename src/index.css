@@ -46,3 +46,10 @@ li { display: flex; justify-content: space-between; align-items: center; gap: 8p
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .button { display: inline-flex; align-items: center; min-height: 44px; border-radius: 12px; padding: 0 16px; font-weight: 600; background: #00695c; color: #fff; text-decoration: none; }
 button:disabled { opacity: .5; cursor: default; }
+
+.timeline { grid-column: 1 / -1; }
+.week { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; margin-top: 12px; }
+.day { background: #ffffffb3; border-radius: 12px; padding: 10px 12px; }
+.day h3 { margin: 0 0 4px; font-size: 1rem; }
+summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+input[type=date], input[type=time] { flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 12px; padding: 0 14px; font: inherit; background: #fff; color: #17211e; }
