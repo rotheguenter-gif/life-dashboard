@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
 import { supabase, useSynced } from './sync'
 import Timeline from './Timeline'
+import Commute from './Commute'
 
 type Todo = { text: string; done: boolean }
 type Note = { id: number; text: string }
@@ -91,6 +92,8 @@ function Dashboard({ userId }: { userId: string }) {
           {(todosFailed || notesFailed) && <p>Noch nicht synchronisiert, die Einträge sind lokal gespeichert.</p>}
           <button onClick={() => void supabase.auth.signOut()}>Abmelden</button>
         </header>
+
+        <Commute />
 
         <Timeline userId={userId} />
 

@@ -39,3 +39,5 @@ li { display: flex; justify-content: space-between; align-items: center; gap: 8p
 .timeline { background: #b9f0d8; }
 .timeline li { display: block; }
 .timeline small { display: block; opacity: .75; margin-bottom: 4px; }
+.commute { background: #ffd9c2; }
+.commute p { margin: 4px 0; }
