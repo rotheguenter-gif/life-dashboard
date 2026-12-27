@@ -1,8 +1,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #17211e; }
 .sky { min-height: 100vh; min-height: 100dvh; position: relative; overflow: hidden; }
-main { position: relative; max-width: 960px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 16px; align-items: start; }
-@media (min-width: 720px) { main { grid-template-columns: 1fr 1fr; } header { grid-column: 1 / -1; } }
+main { position: relative; max-width: 960px; margin: 0 auto; padding: 24px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 720px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } header { grid-column: 1 / -1; } }
 header h1 { font-size: 3rem; margin: 0; }
 header p { margin: 4px 0; }
 .weather { font-size: 1.3rem; font-weight: 600; }
@@ -35,3 +35,7 @@ li { display: flex; justify-content: space-between; align-items: center; gap: 8p
 .snow .deco { top: -80px; background: radial-gradient(#fff 4px, transparent 5px) 0 0 / 80px 80px, radial-gradient(#fff 3px, transparent 4px) 40px 40px / 80px 80px; animation: fall 4s linear infinite; }
 @keyframes fall { to { transform: translateY(80px); } }
 @media (prefers-reduced-motion: reduce) { .deco { animation: none !important; } }
+
+.timeline { background: #b9f0d8; }
+.timeline li { display: block; }
+.timeline small { display: block; opacity: .75; margin-bottom: 4px; }
