@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #17211e; }
+.sky { min-height: 100vh; min-height: 100dvh; position: relative; overflow: hidden; }
+main { position: relative; max-width: 960px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 16px; align-items: start; }
+@media (min-width: 720px) { main { grid-template-columns: 1fr 1fr; } header { grid-column: 1 / -1; } }
+header h1 { font-size: 3rem; margin: 0; }
+header p { margin: 4px 0; }
+.weather { font-size: 1.3rem; font-weight: 600; }
+section { border-radius: 20px; padding: 16px; }
+.top3 { background: #fff1c2; }
+.notes { background: #e4dcff; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+input[type=text] { flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 12px; padding: 0 14px; font: inherit; background: #fff; color: #17211e; }
+input[type=checkbox] { width: 28px; height: 28px; accent-color: #00695c; }
+button { min-height: 44px; border: 0; border-radius: 12px; padding: 0 16px; font: inherit; font-weight: 600; background: #c2185b; color: #fff; cursor: pointer; }
+.done { text-decoration: line-through; opacity: .6; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #1565c0; outline-offset: 2px; }
+
+/* Wetter-Hintergründe */
+.sun { background: linear-gradient(#6ec6ff, #ffe9a8); }
+.cloud { background: linear-gradient(#9fb2c4, #dde5ec); }
+.rain { background: linear-gradient(#8294a8, #c3ccd5); }
+.storm { background: linear-gradient(#8a80a8, #c9c3d8); }
+.snow { background: linear-gradient(#b9d6ee, #f4f9ff); }
+.fog { background: linear-gradient(#bfc4c8, #e8eaec); }
+.night { background: linear-gradient(#142a5c, #4b2a73); }
+.night header { color: #fff; }
+.deco { position: absolute; inset: 0; pointer-events: none; }
+.sun .deco { inset: -60px -60px auto auto; width: 240px; height: 240px; border-radius: 50%; background: #ffc928; box-shadow: 0 0 80px 40px #ffe08a; }
+.night .deco { inset: 30px 30px auto auto; width: 90px; height: 90px; border-radius: 50%; box-shadow: -24px 12px 0 #fff3c4; }
+.rain .deco, .storm .deco { top: -80px; background: repeating-linear-gradient(105deg, transparent 0 22px, #ffffff88 22px 24px, transparent 24px 40px); mask-image: repeating-linear-gradient(#000 0 18px, transparent 18px 40px); animation: fall .5s linear infinite; }
+.snow .deco { top: -80px; background: radial-gradient(#fff 4px, transparent 5px) 0 0 / 80px 80px, radial-gradient(#fff 3px, transparent 4px) 40px 40px / 80px 80px; animation: fall 4s linear infinite; }
+@keyframes fall { to { transform: translateY(80px); } }
+@media (prefers-reduced-motion: reduce) { .deco { animation: none !important; } }
