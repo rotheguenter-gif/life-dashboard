@@ -78,6 +78,13 @@ function Dashboard({ userId }: { userId: string }) {
   const change = (i: number, patch: Partial<Todo>) =>
     setTodos(todos.map((t, n) => (n === i ? { ...t, ...patch } : t)))
 
+  // Ein freies Feld ist leer oder schon abgehakt.
+  const free = todos.findIndex((t) => !t.text.trim() || t.done)
+  const toTask = (note: Note) => {
+    change(free, { text: note.text, done: false })
+    setNotes(notes.filter((x) => x.id !== note.id))
+  }
+
   return (
     <div className={`sky ${now.kind}`}>
       <div className="deco" aria-hidden="true" />
@@ -125,7 +132,12 @@ function Dashboard({ userId }: { userId: string }) {
             {notes.map((n) => (
               <li key={n.id}>
                 <span>{n.text}</span>
-                <button onClick={() => setNotes(notes.filter((x) => x.id !== n.id))}>Löschen</button>
+                <div className="actions">
+                  <button onClick={() => toTask(n)} disabled={free < 0}>{free < 0 ? 'Top 3 voll' : 'Als Aufgabe'}</button>
+                  <a className="button" target="_blank" rel="noreferrer"
+                    href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(n.text)}`}>Als Termin</a>
+                  <button onClick={() => setNotes(notes.filter((x) => x.id !== n.id))}>Löschen</button>
+                </div>
               </li>
             ))}
           </ul>
