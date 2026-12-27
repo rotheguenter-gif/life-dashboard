@@ -1,4 +1,6 @@
+import type { Session } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
+import { supabase, useSynced } from './sync'
 
 type Todo = { text: string; done: boolean }
 type Note = { id: number; text: string }
@@ -64,10 +66,10 @@ function useWeather() {
   return { weather, failed }
 }
 
-export default function App() {
+function Dashboard({ userId }: { userId: string }) {
   const { weather, failed } = useWeather()
-  const [todos, setTodos] = useStored<Todo[]>('top3', [0, 1, 2].map(() => ({ text: '', done: false })))
-  const [notes, setNotes] = useStored<Note[]>('notes', [])
+  const [todos, setTodos, todosFailed] = useSynced<Todo[]>(userId, 'top3', [0, 1, 2].map(() => ({ text: '', done: false })))
+  const [notes, setNotes, notesFailed] = useSynced<Note[]>(userId, 'notes', [])
   const [draft, setDraft] = useState('')
   const now = sky(weather?.icon ?? 'cloudy')
 
@@ -85,6 +87,8 @@ export default function App() {
             {weather ? `${Math.round(weather.temp)} °C, ${now.label}, ${weather.place}` : 'Wetter wird geladen …'}
           </p>
           {failed && <p>Keine Verbindung zum Wetterdienst, du siehst den letzten Stand.</p>}
+          {(todosFailed || notesFailed) && <p>Noch nicht synchronisiert, die Einträge sind lokal gespeichert.</p>}
+          <button onClick={() => void supabase.auth.signOut()}>Abmelden</button>
         </header>
 
         <section className="top3">
@@ -123,4 +127,41 @@ export default function App() {
       </main>
     </div>
   )
+}
+
+function Login() {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [message, setMessage] = useState('')
+  return (
+    <div className="sky cloud">
+      <main>
+        <section className="notes">
+          <h2>Anmelden</h2>
+          <form onSubmit={async (e) => {
+            e.preventDefault()
+            const { error } = await supabase.auth.signInWithPassword({ email, password })
+            setMessage(error ? `Anmeldung fehlgeschlagen: ${error.message}` : '')
+          }}>
+            <div className="row"><input type="text" inputMode="email" autoComplete="username" placeholder="E-Mail"
+              aria-label="E-Mail" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+            <div className="row"><input type="password" autoComplete="current-password" placeholder="Passwort"
+              aria-label="Passwort" value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+            <button>Anmelden</button>
+          </form>
+          <p>{message}</p>
+        </section>
+      </main>
+    </div>
+  )
+}
+
+export default function App() {
+  const [session, setSession] = useState<Session | null>()
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    return () => data.subscription.unsubscribe()
+  }, [])
+  if (session === undefined) return null
+  return session ? <Dashboard key={session.user.id} userId={session.user.id} /> : <Login />
 }
