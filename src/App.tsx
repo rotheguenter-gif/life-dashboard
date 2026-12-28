@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import { supabase, useSynced } from './sync'
 import Timeline from './Timeline'
 import Commute from './Commute'
+import Checkin from './Checkin'
+import Habits from './Habits'
 
 type Todo = { text: string; done: boolean }
 type Note = { id: number; text: string }
@@ -104,6 +106,8 @@ function Dashboard({ userId }: { userId: string }) {
 
         <Timeline userId={userId} />
 
+        <Checkin userId={userId} />
+
         <section className="top3">
           <h2>Deine Top 3</h2>
           {todos.map((t, i) => (
@@ -142,6 +146,8 @@ function Dashboard({ userId }: { userId: string }) {
             ))}
           </ul>
         </section>
+
+        <Habits userId={userId} />
       </main>
     </div>
   )
