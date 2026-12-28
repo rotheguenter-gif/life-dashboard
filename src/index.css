@@ -60,3 +60,7 @@ input[type=date], input[type=time] { flex: 1; min-width: 0; min-height: 48px; bo
 .choices button { flex: 1; }
 .choices button, .habits li button { background: #fff; color: #17211e; }
 .choices button[aria-pressed=true], .habits li button[aria-pressed=true] { background: #00695c; color: #fff; }
+
+.review { background: #d9d2ff; }
+.review h3 { font-size: 1rem; margin: 8px 0; }
+.review label { min-height: 44px; }

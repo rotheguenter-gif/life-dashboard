@@ -5,6 +5,7 @@ import Timeline from './Timeline'
 import Commute from './Commute'
 import Checkin from './Checkin'
 import Habits from './Habits'
+import Review from './Review'
 
 type Todo = { text: string; done: boolean }
 type Note = { id: number; text: string }
@@ -148,6 +149,11 @@ function Dashboard({ userId }: { userId: string }) {
         </section>
 
         <Habits userId={userId} />
+
+        <Review userId={userId} todos={todos} notes={notes} onApply={(texts) => {
+          setTodos([0, 1, 2].map((i) => ({ text: texts[i] ?? '', done: false })))
+          setNotes(notes.filter((n) => !texts.includes(n.text)))
+        }} />
       </main>
     </div>
   )
