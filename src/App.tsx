@@ -6,6 +6,7 @@ import Commute from './Commute'
 import Checkin from './Checkin'
 import Habits from './Habits'
 import Review from './Review'
+import Food, { addItems, type Item } from './Food'
 
 type Todo = { text: string; done: boolean }
 type Note = { id: number; text: string }
@@ -76,6 +77,7 @@ function Dashboard({ userId }: { userId: string }) {
   const [todos, setTodos, todosFailed] = useSynced<Todo[]>(userId, 'top3', [0, 1, 2].map(() => ({ text: '', done: false })))
   const [notes, setNotes, notesFailed] = useSynced<Note[]>(userId, 'notes', [])
   const [draft, setDraft] = useState('')
+  const [shopping, setShopping] = useSynced<Item[]>(userId, 'shopping', [])
   const now = sky(weather?.icon ?? 'cloudy')
 
   const change = (i: number, patch: Partial<Todo>) =>
@@ -141,6 +143,10 @@ function Dashboard({ userId }: { userId: string }) {
                   <button onClick={() => toTask(n)} disabled={free < 0}>{free < 0 ? 'Top 3 voll' : 'Als Aufgabe'}</button>
                   <a className="button" target="_blank" rel="noreferrer"
                     href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(n.text)}`}>Als Termin</a>
+                  <button onClick={() => {
+                    setShopping(addItems(shopping, [n.text]))
+                    setNotes(notes.filter((x) => x.id !== n.id))
+                  }}>Als Einkauf</button>
                   <button onClick={() => setNotes(notes.filter((x) => x.id !== n.id))}>Löschen</button>
                 </div>
               </li>
@@ -149,6 +155,8 @@ function Dashboard({ userId }: { userId: string }) {
         </section>
 
         <Habits userId={userId} />
+
+        <Food userId={userId} list={shopping} setList={setShopping} />
 
         <Review userId={userId} todos={todos} notes={notes} onApply={(texts) => {
           setTodos([0, 1, 2].map((i) => ({ text: texts[i] ?? '', done: false })))

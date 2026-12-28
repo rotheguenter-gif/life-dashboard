@@ -64,3 +64,9 @@ input[type=date], input[type=time] { flex: 1; min-width: 0; min-height: 48px; bo
 .review { background: #d9d2ff; }
 .review h3 { font-size: 1rem; margin: 8px 0; }
 .review label { min-height: 44px; }
+
+.food { background: #ffe3a8; }
+.shopping { background: #c9f2c0; }
+.shopping label { min-height: 44px; }
+.dayname { width: 6.5em; }
+select { flex: 1; min-width: 0; min-height: 44px; border: 0; border-radius: 12px; padding: 0 8px; font: inherit; background: #fff; color: #17211e; }
